@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Noor Academy - Madinah Arabic</title>
-<meta name="description" content="Learn Arabic step by step with original lessons following the order of the Madinah books 1, 2 and 3. Somali and English explanations.">
+<meta name="description" content="Learn Arabic step by step with original lessons following the order of the Madinah books 1, 2 and 3. Somali, English and French explanations.">
 <meta name="theme-color" content="#14213d">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:title" content="Noor Academy - Madinah Arabic">
-<meta property="og:description" content="Arabic lessons for Books 1, 2 and 3, explained in Somali and English.">
+<meta property="og:description" content="Arabic lessons for Books 1, 2 and 3, explained in Somali, English and French.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b1120;--paper:#141c2e;--ink:#eef1f8;--muted:#a3abc2;--line:#26304a;--soft:#1c2540;
@@ -175,12 +175,12 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 <header><div class="wrap">
  <a class="brand" href="#/"><span class="logo"><img src="logo-256.png" alt=""></span><span><b>Noor Academy</b><span>اللُّغَةُ الْعَرَبِيَّةُ</span></span></a>
  <nav class="nav" id="nav"></nav>
- <div class="lang" role="group" aria-label="Language"><button data-l="so">SO</button><button data-l="en">EN</button></div>
+ <div class="lang" role="group" aria-label="Language"><button data-l="so">SO</button><button data-l="en">EN</button><button data-l="fr">FR</button></div>
 </div></header>
 <main id="app"></main>
 <footer><div class="wrap" id="foot"></div></footer>
-<script src="data.js?v=4"></script>
-<script src="pics.js?v=2"></script>
+<script src="data.js?v=5"></script>
+<script src="pics.js?v=3"></script>
 <script>
 /* ---------- settings ---------- */
 const PAYWALL=false;            // turn on later for the £10 unlock
@@ -188,14 +188,14 @@ const FREE_LESSONS={1:5,2:0,3:0}; // lessons open without paying, per book
 const PASS=70;
 const SUPPORT='https://www.paypal.com/ncp/payment/WK5HG42TYSCLJ';
 const BOOK=[null,
- {c:'#e11d48',d:'#881337',ar:'الْكِتَابُ الْأَوَّلُ',so:'Buugga 1aad',en:'Book 1',sso:'Bilowga: tilmaanta, magacyada, falka tegay iyo tirooyinka.',sen:'The beginning: pointing words, nouns, the past tense and numbers.'},
- {c:'#f59e0b',d:'#92400e',ar:'الْكِتَابُ الثَّانِي',so:'Buugga 2aad',en:'Book 2',sso:'Falka joogga, amarka, icraabka iyo weedho dhaadheer.',sen:'The present tense, commands, case endings and longer sentences.'},
- {c:'#06b6d4',d:'#155e75',ar:'الْكِتَابُ الثَّالِثُ',so:'Buugga 3aad',en:'Book 3',sso:'Naxwe sare: kaana, inna, xaalka, tamyiiska iyo akhris dheer.',sen:'Higher grammar: kāna, inna, ḥāl, tamyīz and longer reading.'}];
+ {c:'#e11d48',d:'#881337',ar:'الْكِتَابُ الْأَوَّلُ',so:'Buugga 1aad',en:'Book 1',fr:'Livre 1',sfr:'Le début : démonstratifs, noms, passé et nombres.',sso:'Bilowga: tilmaanta, magacyada, falka tegay iyo tirooyinka.',sen:'The beginning: pointing words, nouns, the past tense and numbers.'},
+ {c:'#f59e0b',d:'#92400e',ar:'الْكِتَابُ الثَّانِي',so:'Buugga 2aad',en:'Book 2',fr:'Livre 2',sfr:'Le présent, l’impératif, les cas et des phrases plus longues.',sso:'Falka joogga, amarka, icraabka iyo weedho dhaadheer.',sen:'The present tense, commands, case endings and longer sentences.'},
+ {c:'#06b6d4',d:'#155e75',ar:'الْكِتَابُ الثَّالِثُ',so:'Buugga 3aad',en:'Book 3',fr:'Livre 3',sfr:'Grammaire avancée : kāna, inna, ḥāl, tamyīz et lectures plus longues.',sso:'Naxwe sare: kaana, inna, xaalka, tamyiiska iyo akhris dheer.',sen:'Higher grammar: kāna, inna, ḥāl, tamyīz and longer reading.'}];
 const TC=['#e11d48','#f97316','#eab308','#22c55e','#14b8a6','#0ea5e9','#6366f1','#a855f7','#ec4899','#ef4444','#84cc16','#06b6d4'];
 const T={
  so:{home:'Hoyga',prog:'Horumarka',lessons:'Casharro',lesson:'Cashar',start:'Bilow',cont:'Sii wad',free:'Bilaash',locked:'Xidhan',done:'Waa la dhammeeyay',
   soon:'Dhowaan',xp:'Sharaxaad',ex:'Tusaalooyin',voc:'Erayo',test:'Imtixaan',tap:'Taabo kaadh kasta si aad u aragto macnaha.',
-  heroT:'Baro Carabiga, cashar cashar',heroP:'Casharro asal ah oo raacaya habka buugaagta Madiina (1, 2, 3). Sharaxaad af-Soomaali iyo Ingiriisi ah, tusaalooyin, erayo iyo imtixaanno.',
+  heroT:'Baro Carabiga, cashar cashar',heroP:'Casharro asal ah oo raacaya habka buugaagta Madiina (1, 2, 3). Sharaxaad af-Soomaali, Ingiriisi iyo Faransiis ah, tusaalooyin, erayo iyo imtixaanno.',
   q:'Su\'aal',of:'ka mid ah',ok:'Waa sax! ✓',bad:'Maaha. Jawaabta saxda ahi waa: ',next:'Xiga',score:'Dhibcahaaga',pass:'Hambalyo! Waad ku gudubtay. Casharka xiga waa furan yahay.',fail:'Ku celi. Waxaad u baahan tahay '+PASS+'% si aad u gudubto.',
   again:'Ku celi',back:'Ku noqo casharrada',nextL:'Casharka xiga',fill:'Buuxi meesha bannaan:',mean:'Waa maxay macnaha?',which:'Waa kee erayga Carabiga ah ee macnahiisu yahay:',sent:'Weedhan macnaheedu waa maxay?',
   lockT:'Casharkan waa xidhan yahay',lockP:'Ku fur dhammaan casharrada saddexda buug hal mar oo keliya (£10).',lockSeq:'Marka hore ku gudub imtixaanka casharka ka horreeya ('+PASS+'%).',close:'Xidh',
@@ -206,7 +206,7 @@ const T={
   best:'Ugu fiican',bookDone:'casharro la dhammeeyay'},
  en:{home:'Home',prog:'Progress',lessons:'Lessons',lesson:'Lesson',start:'Start',cont:'Continue',free:'Free',locked:'Locked',done:'Completed',
   soon:'Coming soon',xp:'Explanation',ex:'Examples',voc:'Words',test:'Test',tap:'Tap each card to see its meaning.',
-  heroT:'Learn Arabic, lesson by lesson',heroP:'Original lessons following the order of the Madinah books (1, 2, 3). Explanations in Somali and English, with examples, word cards and tests.',
+  heroT:'Learn Arabic, lesson by lesson',heroP:'Original lessons following the order of the Madinah books (1, 2, 3). Explanations in Somali, English and French, with examples, word cards and tests.',
   q:'Question',of:'of',ok:'Correct! ✓',bad:'Not quite. The right answer is: ',next:'Next',score:'Your score',pass:'Well done! You passed. The next lesson is open.',fail:'Try again. You need '+PASS+'% to pass.',
   again:'Try again',back:'Back to lessons',nextL:'Next lesson',fill:'Fill in the gap:',mean:'What does it mean?',which:'Which Arabic word means:',sent:'What does this sentence mean?',
   lockT:'This lesson is locked',lockP:'Unlock every lesson in all three books with one payment (£10).',lockSeq:'First pass the test of the lesson before it ('+PASS+'%).',close:'Close',
@@ -214,7 +214,18 @@ const T={
   certT:'Certificate',certN:'Your name',certP1:'This certificate is awarded to',certP2:'for successfully completing',cert:'Print certificate',certLock:'Finish every lesson in this book to earn the certificate.',
   supT:'Support Noor Academy',supP:'These apps are free for everyone. If they help you, you can support our work with a one-time gift of £5.',supB:'Support with £5',
   note:'Original lessons by Noor Academy, following the order of the Madinah books. Not affiliated with the Islamic University of Madinah.',
-  best:'Best',bookDone:'lessons completed'}};
+  best:'Best',bookDone:'lessons completed'},
+ fr:{home:'Accueil',prog:'Progrès',lessons:'Leçons',lesson:'Leçon',start:'Commencer',cont:'Continuer',free:'Gratuit',locked:'Verrouillé',done:'Terminé',
+  soon:'Bientôt',xp:'Explication',ex:'Exemples',voc:'Mots',test:'Test',tap:'Touche chaque carte pour voir son sens.',
+  heroT:'Apprends l’arabe, leçon par leçon',heroP:'Des leçons originales qui suivent l’ordre des livres de Médine (1, 2, 3). Explications en somali, anglais et français, avec des exemples, des cartes de mots et des tests.',
+  q:'Question',of:'sur',ok:'Correct ! ✓',bad:'Pas tout à fait. La bonne réponse est : ',next:'Suivant',score:'Ton score',pass:'Bravo ! Tu as réussi. La leçon suivante est ouverte.',fail:'Réessaie. Il te faut '+PASS+' % pour réussir.',
+  again:'Réessayer',back:'Retour aux leçons',nextL:'Leçon suivante',fill:'Complète le vide :',mean:'Que veut dire ce mot ?',which:'Quel mot arabe veut dire :',sent:'Que veut dire cette phrase ?',
+  lockT:'Cette leçon est verrouillée',lockP:'Débloque toutes les leçons des trois livres en un seul paiement (10 £).',lockSeq:'Réussis d’abord le test de la leçon précédente ('+PASS+' %).',close:'Fermer',
+  openAll:'Ouvrir toutes les leçons (enseignant)',reset:'Effacer le progrès',resetQ:'Veux-tu vraiment effacer tout ton progrès ?',
+  certT:'Certificat',certN:'Ton nom',certP1:'Ce certificat est décerné à',certP2:'pour avoir terminé avec succès',cert:'Imprimer le certificat',certLock:'Termine toutes les leçons de ce livre pour obtenir le certificat.',
+  supT:'Soutenir Noor Academy',supP:'Ces applications sont gratuites pour tous. Si elles t’aident, tu peux soutenir notre travail par un don unique de 5 £.',supB:'Soutenir avec 5 £',
+  note:'Leçons originales de Noor Academy, suivant l’ordre des livres de Médine. Sans lien avec l’Université islamique de Médine.',
+  best:'Meilleur',bookDone:'leçons terminées'}};
 /* ---------- state ---------- */
 const KEY='noor-madinah-v1';
 let S=Object.assign({lang:'so',pass:{},all:false,paid:false,name:''},JSON.parse(localStorage.getItem(KEY)||'{}'));
@@ -228,8 +239,10 @@ const nDone=b=>L(b).filter((_,i)=>done(b,i)).length;
 function paidOK(b,i){return !PAYWALL||S.paid||i<FREE_LESSONS[b]}
 function seqOK(b,i){return S.all||i===0||done(b,i-1)}
 function open_(b,i){return paidOK(b,i)&&seqOK(b,i)}
-const tr=x=>S.lang==='so'?x[1]:x[2];
-const tr2=x=>S.lang==='so'?x[2]:x[1];
+const tr=x=>S.lang==='so'?x[1]:S.lang==='fr'?x[4]:x[2];
+const tr2=x=>S.lang==='en'?x[1]:x[2];
+const bk=(B,k)=>B[k+({so:'so',en:'en',fr:'fr'})[S.lang]]??B[k+'en'];   // BOOK names: bk(B,'') / bk(B,'s')
+const lt=l=>S.lang==='so'?l.so:S.lang==='fr'?l.fr:l.en, lt2=l=>S.lang==='en'?l.so:l.en;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2600)}
 /* ---------- views ---------- */
@@ -240,31 +253,31 @@ function supBox(){return SUPPORT?`<div class="sup"><span class="h">❤</span><di
 function vHome(){document.body.className='home';
  return `<section class="hero"><div class="wrap"><div class="big ar">تَعَلَّمِ الْعَرَبِيَّةَ</div><h1>${t('heroT')}</h1><p>${t('heroP')}</p></div></section>
  <section class="band"><div class="wrap"><div class="books">${[1,2,3].map(b=>{const B=BOOK[b],n=L(b).length,d=nDone(b);
-  return `<a class="book" href="#/b/${b}" style="--bc:${B.c};--bd:${B.d}"><span class="spine"></span><div class="no">${S.lang==='so'?B.so:B.en}</div><div class="t ar">${B.ar}</div><p>${S.lang==='so'?B.sso:B.sen}</p>
+  return `<a class="book" href="#/b/${b}" style="--bc:${B.c};--bd:${B.d}"><span class="spine"></span><div class="no">${bk(B,'')}</div><div class="t ar">${B.ar}</div><p>${bk(B,'s')}</p>
    <div class="foot">${n?`<div class="pbar"><i style="width:${n?d/n*100:0}%"></i></div><b>${d}/${n}</b>`:`<span class="soon">${t('soon')}</span>`}</div></a>`}).join('')}</div>${supBox()}</div></section>`}
 function vBook(b){document.body.className='b'+b;const B=BOOK[b],ls=L(b),d=nDone(b);
- return `<section class="hero"><div class="wrap"><div class="crumbs"><a href="#/">${t('home')}</a> › ${S.lang==='so'?B.so:B.en}</div><div class="big ar">${B.ar}</div><h1>${S.lang==='so'?B.so:B.en}</h1><p>${S.lang==='so'?B.sso:B.sen}</p>
+ return `<section class="hero"><div class="wrap"><div class="crumbs"><a href="#/">${t('home')}</a> › ${bk(B,'')}</div><div class="big ar">${B.ar}</div><h1>${bk(B,'')}</h1><p>${bk(B,'s')}</p>
  ${ls.length?`<div class="bar"><i style="width:${d/ls.length*100}%"></i></div><p style="margin-top:6px">${d}/${ls.length} ${t('bookDone')}</p>`:''}</div></section>
  <section class="band"><div class="wrap">${ls.length?`<div class="tiles">${ls.map((l,i)=>{const o=open_(b,i),c=TC[i%TC.length],sc=S.pass[b+'-'+i];
   const tag=done(b,i)?`<span class="tag done">★ ${t('done')} · ${sc}%</span>`:!paidOK(b,i)?`<span class="tag">🔒 ${t('locked')}</span>`:!seqOK(b,i)?`<span class="tag">🔒 ${t('locked')}</span>`:PAYWALL&&i<FREE_LESSONS[b]&&!S.paid?`<span class="tag free">${t('free')}</span>`:`<span class="tag">${t('start')} →</span>`;
-  return `<a class="tile ${o?'':'locked'}" href="#/b/${b}/${i}" style="--tc:${c}"><div class="tile-top"><span class="num">${i+1}</span><span class="ar">${l.ar}</span></div><div class="tile-b"><b>${esc(S.lang==='so'?l.so:l.en)}</b><small>${esc(S.lang==='so'?l.en:l.so)}</small>${tag}</div></a>`}).join('')}</div>`
+  return `<a class="tile ${o?'':'locked'}" href="#/b/${b}/${i}" style="--tc:${c}"><div class="tile-top"><span class="num">${i+1}</span><span class="ar">${l.ar}</span></div><div class="tile-b"><b>${esc(lt(l))}</b><small>${esc(lt2(l))}</small>${tag}</div></a>`}).join('')}</div>`
   :`<div class="card" style="text-align:center"><div style="font-size:44px">📚</div><h2>${t('soon')}</h2></div>`}${supBox()}</div></section>`}
 let TAB='xp';
 function vLesson(b,i){document.body.className='b'+b;const B=BOOK[b],l=L(b)[i],c=TC[i%TC.length];
  if(!l)return vBook(b);
  if(!open_(b,i)){setTimeout(()=>lockModal(b,i),0);return vBook(b)}
  const pic=DG(b,i);
- const body=TAB==='xp'?`${pic?`<div class="dg" style="--tc:${c}"><h3>🖼 ${S.lang==='so'?'Sawir':'Picture'}</h3>${pic}</div>`:''}<div class="card explain">${l.x[S.lang].replace(/<b>([^<]*[\u0600-\u06FF][^<]*)<\/b>/g,'<b class="ar">$1</b>')}</div>`
+ const body=TAB==='xp'?`${pic?`<div class="dg" style="--tc:${c}"><h3>🖼 ${({so:'Sawir',en:'Picture',fr:'Image'})[S.lang]}</h3>${pic}</div>`:''}<div class="card explain">${l.x[S.lang].replace(/<b>([^<]*[\u0600-\u06FF][^<]*)<\/b>/g,'<b class="ar">$1</b>')}</div>`
  :TAB==='ex'?`<div class="exs">${l.ex.map(x=>`<div class="ex" style="--tc:${c}">${x[3]?`<span class="exm">${x[3]}</span>`:''}<div class="exb"><span class="ar">${x[0]}</span><div class="tr">${esc(tr(x))}</div><div class="tr2">${esc(tr2(x))}</div></div></div>`).join('')}</div>`
  :TAB==='voc'?`<p class="hint">${t('tap')}</p><div class="vocab">${l.voc.map((v,k)=>`<button class="flip" style="--tc:${TC[(i+k)%TC.length]}" onclick="this.classList.toggle('on')"><div class="in"><div class="fa">${v[3]?`<span class="em">${v[3]}</span>`:''}<span class="ar">${v[0]}</span></div><div class="fb"><div><b>${esc(tr(v))}</b><small>${esc(tr2(v))}</small></div></div></div></button>`).join('')}</div>`
  :`<div id="quiz"></div>`;
- return `<section class="hero" style="background:var(--pat),linear-gradient(130deg,var(--cd),${c})"><div class="wrap"><div class="crumbs"><a href="#/">${t('home')}</a> › <a href="#/b/${b}">${S.lang==='so'?B.so:B.en}</a> › ${t('lesson')} ${i+1}</div>
- <div class="big ar">${l.ar}</div><h1>${esc(S.lang==='so'?l.so:l.en)}</h1><p>${esc(S.lang==='so'?l.en:l.so)}</p></div></section>
+ return `<section class="hero" style="background:var(--pat),linear-gradient(130deg,var(--cd),${c})"><div class="wrap"><div class="crumbs"><a href="#/">${t('home')}</a> › <a href="#/b/${b}">${bk(B,'')}</a> › ${t('lesson')} ${i+1}</div>
+ <div class="big ar">${l.ar}</div><h1>${esc(lt(l))}</h1><p>${esc(lt2(l))}</p></div></section>
  <section class="band" style="padding-top:8px"><div class="wrap"><div class="tabs">${['xp','ex','voc','test'].map(k=>`<button class="${TAB===k?'on':''}" data-tab="${k}">${t(k)}</button>`).join('')}</div>${body}
  <div class="row" style="justify-content:space-between;margin-top:26px">${i>0?`<a class="btn ghost" href="#/b/${b}/${i-1}">← ${t('lesson')} ${i}</a>`:'<span></span>'}${TAB!=='test'?`<button class="btn" data-tab="${['xp','ex','voc','test'][['xp','ex','voc','test'].indexOf(TAB)+1]}">${t('next')} →</button>`:''}</div></div></section>`}
 /* ---------- test ---------- */
 function makeQuiz(b,i){const l=L(b)[i],all=L(b).flatMap(x=>x.voc),qs=[];
- l.fill.forEach(f=>qs.push({k:'fill',s:f[0],a:f[1][0],o:shuffle(f[1]),h:S.lang==='so'?f[2]:f[3]}));
+ l.fill.forEach(f=>qs.push({k:'fill',s:f[0],a:f[1][0],o:shuffle(f[1]),h:S.lang==='so'?f[2]:S.lang==='fr'?f[4]:f[3]}));
  const vs=shuffle(l.voc).slice(0,4);
  vs.forEach((v,k)=>{const seenA=new Set([v[0]]),seenT=new Set([tr(v)]),others=shuffle(all).filter(w=>{if(seenA.has(w[0])||seenT.has(tr(w)))return false;seenA.add(w[0]);seenT.add(tr(w));return true});
   if(k%2===0)qs.push({k:'mean',s:v[0],a:tr(v),o:shuffle([tr(v),...others.slice(0,3).map(tr)])});
@@ -293,7 +306,7 @@ function drawQ(){const el=$('#quiz');if(!el)return;const {qs,n}=Q;
 /* ---------- progress & certificate ---------- */
 function vProg(){document.body.className='home';
  return `<section class="hero"><div class="wrap"><h1>${t('prog')}</h1></div></section><section class="band"><div class="wrap">
- <div class="books">${[1,2,3].map(b=>{const B=BOOK[b],n=L(b).length,d=nDone(b);return `<div class="book" style="--bc:${B.c};--bd:${B.d};min-height:200px"><span class="spine"></span><div class="no">${S.lang==='so'?B.so:B.en}</div><div class="t ar">${B.ar}</div>
+ <div class="books">${[1,2,3].map(b=>{const B=BOOK[b],n=L(b).length,d=nDone(b);return `<div class="book" style="--bc:${B.c};--bd:${B.d};min-height:200px"><span class="spine"></span><div class="no">${bk(B,'')}</div><div class="t ar">${B.ar}</div>
   <div class="foot">${n?`<div class="pbar"><i style="width:${d/n*100}%"></i></div><b>${d}/${n}</b>`:`<span class="soon">${t('soon')}</span>`}</div>${n&&d===n?`<a class="btn white" style="margin-top:12px" href="#/cert/${b}">🏅 ${t('certT')}</a>`:''}</div>`}).join('')}</div>
  <div class="row" style="margin-top:30px"><button class="btn ghost" id="all">${S.all?'✓ ':''}${t('openAll')}</button><button class="btn ghost" id="reset">${t('reset')}</button></div>${supBox()}</div></section>`}
 function vCert(b){document.body.className='b'+b;const B=BOOK[b],n=L(b).length,ok=n&&nDone(b)===n;
@@ -301,7 +314,7 @@ function vCert(b){document.body.className='b'+b;const B=BOOK[b],n=L(b).length,ok
  const d=new Date();
  return `<section class="band"><div class="wrap"><div class="row"><label>${t('certN')}: <input id="nm" value="${esc(S.name)}" style="font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)"></label><button class="btn gold" onclick="print()">${t('cert')}</button></div>
  <div class="cert"><img src="logo-256.png" alt="" width="80"><h2>Noor Academy</h2><p style="font-size:26px">شَهَادَةُ إِتْمَامٍ</p><p>${t('certP1')}</p><div class="nm" id="cn">${esc(S.name||'—')}</div><p>${t('certP2')}</p>
- <p style="font-size:30px">${B.ar}</p><p>${S.lang==='so'?B.so:B.en} · ${L(b).length} ${t('lessons')}</p><p style="font-size:16px">${d.toLocaleDateString(S.lang==='so'?'en-GB':'en-GB')}</p></div></div></section>`}
+ <p style="font-size:30px">${B.ar}</p><p>${bk(B,'')} · ${L(b).length} ${t('lessons')}</p><p style="font-size:16px">${d.toLocaleDateString(S.lang==='fr'?'fr-FR':'en-GB')}</p></div></div></section>`}
 function lockModal(b,i){const pay=!paidOK(b,i);const m=document.createElement('div');m.className='modal';
  m.innerHTML=`<div class="card"><div class="big">🔒</div><h2>${t('lockT')}</h2><p>${pay?t('lockP'):t('lockSeq')}</p><div class="row" style="justify-content:center"><button class="btn">${t('close')}</button></div></div>`;
  m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON'){m.remove();location.hash='#/b/'+b}};document.body.append(m)}
