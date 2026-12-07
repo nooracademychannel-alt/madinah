@@ -92,6 +92,9 @@ a.tile:hover{transform:translateY(-3px);border-color:var(--tc)}
 .flip .fa,.flip .fb{position:absolute;inset:0;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:10px;backface-visibility:hidden;text-align:center}
 .flip .fa{background:var(--pat),linear-gradient(135deg,var(--tc),color-mix(in srgb,var(--tc) 50%,#0b1030));color:#fff}
 .flip .fa .ar{font-size:30px;font-weight:700;line-height:1.4}
+.credits{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.cr{display:flex;gap:10px;align-items:center;background:var(--paper);border-radius:12px;padding:8px;color:inherit;text-decoration:none}.cr img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0}.cr b{display:block}.cr small{color:var(--muted);font-size:12px;display:block;line-height:1.3}
+#foot a{color:inherit}
+.flip .fa.ph{background-size:cover;background-position:center;align-items:flex-end;padding-bottom:6px}.flip .fa.ph .ar{text-shadow:0 2px 6px #000}
 .flip .fb{background:var(--paper);border:2px solid var(--tc);transform:rotateY(180deg)}
 .flip .fb b{font-size:17px;display:block}.flip .fb small{color:var(--muted);display:block}
 .hint{color:var(--muted);font-size:14px;margin:0 0 12px}
@@ -180,6 +183,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 <main id="app"></main>
 <footer><div class="wrap" id="foot"></div></footer>
 <script src="data.js?v=5"></script>
+<script src="photos.js?v=1"></script>
 <script src="pics.js?v=3"></script>
 <script>
 /* ---------- settings ---------- */
@@ -203,6 +207,7 @@ const T={
   certT:'Shahaado',certN:'Magacaaga',certP1:'Shahaadadan waxa la siiyay',certP2:'oo si guul leh u dhammeeyay',cert:'Daabac shahaadada',certLock:'Dhammee dhammaan casharrada buuggan si aad u hesho shahaadada.',
   supT:'Taageer Noor Academy',supP:'Barnaamijyadani waa bilaash qof walba. Haddii ay ku anfacaan, waxaad ku taageeri kartaa hadiyad hal mar ah oo £5 ah.',supB:'Ku taageer £5',
   note:'Casharro asal ah oo Noor Academy samaysay, kuna socda habka buugaagta Madiina. Xidhiidh rasmi ah lalama laha Jaamacadda Islaamiga ee Madiina.',
+  credT:'Sawirada (xuquuqda)',credP:'Sawirada kaadhadhka erayada waxa laga soo qaatay Wikimedia Commons, waana bilaash in la isticmaalo. Riix sawir kasta si aad u aragto sawir-qaadaha iyo shatiga.',
   best:'Ugu fiican',bookDone:'casharro la dhammeeyay'},
  en:{home:'Home',prog:'Progress',lessons:'Lessons',lesson:'Lesson',start:'Start',cont:'Continue',free:'Free',locked:'Locked',done:'Completed',
   soon:'Coming soon',xp:'Explanation',ex:'Examples',voc:'Words',test:'Test',tap:'Tap each card to see its meaning.',
@@ -214,6 +219,7 @@ const T={
   certT:'Certificate',certN:'Your name',certP1:'This certificate is awarded to',certP2:'for successfully completing',cert:'Print certificate',certLock:'Finish every lesson in this book to earn the certificate.',
   supT:'Support Noor Academy',supP:'These apps are free for everyone. If they help you, you can support our work with a one-time gift of £5.',supB:'Support with £5',
   note:'Original lessons by Noor Academy, following the order of the Madinah books. Not affiliated with the Islamic University of Madinah.',
+  credT:'Photo credits',credP:'The word-card photos come from Wikimedia Commons and are free to use. Tap a photo to see its photographer and licence.',
   best:'Best',bookDone:'lessons completed'},
  fr:{home:'Accueil',prog:'Progrès',lessons:'Leçons',lesson:'Leçon',start:'Commencer',cont:'Continuer',free:'Gratuit',locked:'Verrouillé',done:'Terminé',
   soon:'Bientôt',xp:'Explication',ex:'Exemples',voc:'Mots',test:'Test',tap:'Touche chaque carte pour voir son sens.',
@@ -225,6 +231,7 @@ const T={
   certT:'Certificat',certN:'Ton nom',certP1:'Ce certificat est décerné à',certP2:'pour avoir terminé avec succès',cert:'Imprimer le certificat',certLock:'Termine toutes les leçons de ce livre pour obtenir le certificat.',
   supT:'Soutenir Noor Academy',supP:'Ces applications sont gratuites pour tous. Si elles t’aident, tu peux soutenir notre travail par un don unique de 5 £.',supB:'Soutenir avec 5 £',
   note:'Leçons originales de Noor Academy, suivant l’ordre des livres de Médine. Sans lien avec l’Université islamique de Médine.',
+  credT:'Crédits photos',credP:'Les photos des cartes de mots viennent de Wikimedia Commons et sont libres d’utilisation. Touche une photo pour voir son auteur et sa licence.',
   best:'Meilleur',bookDone:'leçons terminées'}};
 /* ---------- state ---------- */
 const KEY='noor-madinah-v1';
@@ -248,7 +255,7 @@ function toast(m){const d=document.createElement('div');d.className='toast';d.te
 /* ---------- views ---------- */
 function nav(){const h=location.hash;$('#nav').innerHTML=`<a href="#/" class="${h.startsWith('#/b')||h==='#/prog'?'':'on'}">${t('home')}</a><a href="#/prog" class="${h==='#/prog'?'on':''}">${t('prog')}</a>`;
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));document.documentElement.lang=S.lang;
- $('#foot').innerHTML=`Noor Academy · ${esc(t('note'))}`}
+ $('#foot').innerHTML=`Noor Academy · ${esc(t('note'))} · <a href="#/credits">${t('credT')}</a>`}
 function supBox(){return SUPPORT?`<div class="sup"><span class="h">❤</span><div><h2>${t('supT')}</h2><p>${t('supP')}</p></div><a class="btn gold" href="${SUPPORT}" target="_blank" rel="noopener">${t('supB')}</a></div>`:''}
 function vHome(){document.body.className='home';
  return `<section class="hero"><div class="wrap"><div class="big ar">تَعَلَّمِ الْعَرَبِيَّةَ</div><h1>${t('heroT')}</h1><p>${t('heroP')}</p></div></section>
@@ -269,7 +276,7 @@ function vLesson(b,i){document.body.className='b'+b;const B=BOOK[b],l=L(b)[i],c=
  const pic=DG(b,i);
  const body=TAB==='xp'?`${pic?`<div class="dg" style="--tc:${c}"><h3>🖼 ${({so:'Sawir',en:'Picture',fr:'Image'})[S.lang]}</h3>${pic}</div>`:''}<div class="card explain">${l.x[S.lang].replace(/<b>([^<]*[\u0600-\u06FF][^<]*)<\/b>/g,'<b class="ar">$1</b>')}</div>`
  :TAB==='ex'?`<div class="exs">${l.ex.map(x=>`<div class="ex" style="--tc:${c}">${x[3]?`<span class="exm">${x[3]}</span>`:''}<div class="exb"><span class="ar">${x[0]}</span><div class="tr">${esc(tr(x))}</div><div class="tr2">${esc(tr2(x))}</div></div></div>`).join('')}</div>`
- :TAB==='voc'?`<p class="hint">${t('tap')}</p><div class="vocab">${l.voc.map((v,k)=>`<button class="flip" style="--tc:${TC[(i+k)%TC.length]}" onclick="this.classList.toggle('on')"><div class="in"><div class="fa">${v[3]?`<span class="em">${v[3]}</span>`:''}<span class="ar">${v[0]}</span></div><div class="fb"><div><b>${esc(tr(v))}</b><small>${esc(tr2(v))}</small></div></div></div></button>`).join('')}</div>`
+ :TAB==='voc'?`<p class="hint">${t('tap')}</p><div class="vocab">${l.voc.map((v,k)=>`<button class="flip" style="--tc:${TC[(i+k)%TC.length]}" onclick="this.classList.toggle('on')"><div class="in">${PH[v[2]]?`<div class="fa ph" style="background-image:linear-gradient(transparent 35%,rgba(5,10,30,.85)),url('${PH[v[2]].f}')">`:`<div class="fa">${v[3]?`<span class="em">${v[3]}</span>`:''}`}<span class="ar">${v[0]}</span></div><div class="fb"><div><b>${esc(tr(v))}</b><small>${esc(tr2(v))}</small></div></div></div></button>`).join('')}</div>`
  :`<div id="quiz"></div>`;
  return `<section class="hero" style="background:var(--pat),linear-gradient(130deg,var(--cd),${c})"><div class="wrap"><div class="crumbs"><a href="#/">${t('home')}</a> › <a href="#/b/${b}">${bk(B,'')}</a> › ${t('lesson')} ${i+1}</div>
  <div class="big ar">${l.ar}</div><h1>${esc(lt(l))}</h1><p>${esc(lt2(l))}</p></div></section>
@@ -315,13 +322,15 @@ function vCert(b){document.body.className='b'+b;const B=BOOK[b],n=L(b).length,ok
  return `<section class="band"><div class="wrap"><div class="row"><label>${t('certN')}: <input id="nm" value="${esc(S.name)}" style="font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)"></label><button class="btn gold" onclick="print()">${t('cert')}</button></div>
  <div class="cert"><img src="logo-256.png" alt="" width="80"><h2>Noor Academy</h2><p style="font-size:26px">شَهَادَةُ إِتْمَامٍ</p><p>${t('certP1')}</p><div class="nm" id="cn">${esc(S.name||'—')}</div><p>${t('certP2')}</p>
  <p style="font-size:30px">${B.ar}</p><p>${bk(B,'')} · ${L(b).length} ${t('lessons')}</p><p style="font-size:16px">${d.toLocaleDateString(S.lang==='fr'?'fr-FR':'en-GB')}</p></div></div></section>`}
+function vCredits(){document.body.className='';const ks=Object.keys(PH);
+ return `<section class="hero"><div class="wrap"><h1>${t('credT')}</h1><p>${t('credP')}</p></div></section><section class="band"><div class="wrap"><div class="credits">${ks.map(k=>{const c=PH[k];return `<a class="cr" href="${c.u}" target="_blank" rel="noopener"><img src="${c.f}" alt="" loading="lazy"><span><b>${esc(k)}</b><small>${esc(c.a)} · ${esc(c.l)}</small></span></a>`}).join('')}</div></div></section>`}
 function lockModal(b,i){const pay=!paidOK(b,i);const m=document.createElement('div');m.className='modal';
  m.innerHTML=`<div class="card"><div class="big">🔒</div><h2>${t('lockT')}</h2><p>${pay?t('lockP'):t('lockSeq')}</p><div class="row" style="justify-content:center"><button class="btn">${t('close')}</button></div></div>`;
  m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON'){m.remove();location.hash='#/b/'+b}};document.body.append(m)}
 /* ---------- router ---------- */
 function route(){const p=location.hash.replace(/^#\/?/,'').split('/');let h;
  if(p[0]==='b'&&p[1]){const b=+p[1];h=p[2]!==undefined&&p[2]!==''?vLesson(b,+p[2]):vBook(b)}
- else if(p[0]==='prog')h=vProg();else if(p[0]==='cert')h=vCert(+p[1]);else h=vHome();
+ else if(p[0]==='prog')h=vProg();else if(p[0]==='credits')h=vCredits();else if(p[0]==='cert')h=vCert(+p[1]);else h=vHome();
  $('#app').innerHTML=h;nav();
  document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{TAB=x.dataset.tab;route();scrollTo({top:0,behavior:'smooth'})});
  if($('#quiz'))startQuiz(+p[1],+p[2]);
