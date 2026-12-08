@@ -98,6 +98,36 @@ a.tile:hover{transform:translateY(-3px);border-color:var(--tc)}
 .flip .fb{background:var(--paper);border:2px solid var(--tc);transform:rotateY(180deg)}
 .flip .fb b{font-size:17px;display:block}.flip .fb small{color:var(--muted);display:block}
 .hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+/* worksheet */
+.sheet{background:#fff;color:#111;border-radius:16px;padding:28px 30px;max-width:820px;margin:0 auto;font-size:15px}
+.sheet .ar{font-family:var(--far)}
+.sheet .wh{display:flex;align-items:center;gap:14px;border-bottom:3px solid #d4a437;padding-bottom:12px}
+.sheet .wh img{width:58px;height:58px;border-radius:50%}
+.sheet .wh h1{font-size:22px;margin:0;color:#111}.sheet .wh .sub{color:#555;font-size:13px}
+.sheet .wh .tar{margin-inline-start:auto;font-size:30px;font-weight:700}
+.sheet .nd{display:flex;gap:24px;margin:14px 0 4px;font-size:14px}.sheet .nd span{flex:1;border-bottom:1px solid #999;padding-bottom:2px}
+.sheet h2{font-size:16px;margin:22px 0 8px;color:#111;border-inline-start:5px solid #d4a437;padding-inline-start:8px}
+.sheet .q{color:#555;font-size:13px;margin:0 0 8px}
+.sheet table{width:100%;border-collapse:collapse}.sheet td{border:1px solid #bbb;padding:7px 10px;vertical-align:middle}
+.sheet td.w{font-size:24px;width:38%;text-align:right}.sheet td.n{width:28px;color:#777;text-align:center}
+.sheet .ln{border-bottom:1px solid #999;height:30px}
+.sheet ol{margin:0;padding-inline-start:22px}.sheet li{margin:0 0 14px}
+.sheet .sent{font-size:23px;direction:rtl;text-align:right;line-height:1.8}
+.sheet .wopt{font-size:20px;color:#333}
+.sheet .trace{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 20px}
+.sheet .trace div{border-bottom:1px solid #999;display:flex;justify-content:space-between;align-items:flex-end;padding:2px 4px;min-height:52px}
+.sheet .trace .g{font-size:30px;color:#c9c9c9}
+.sheet .key{page-break-before:always;break-before:page;margin-top:36px;border-top:2px dashed #bbb;padding-top:18px}
+.sheet .key li{margin:0 0 6px}.sheet .foot{margin-top:24px;color:#777;font-size:12px;text-align:center}
+.wsbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 0 18px}
+@media print{
+ @page{margin:12mm}
+ header,footer,.wsbar,.keep-m,[class^="keep-"],#keepbar{display:none!important}
+ body,body.ws{background:#fff!important}main#app>section{padding:0!important}
+ .sheet{border-radius:0;padding:0;max-width:none}
+ .sheet li,.sheet tr,.sheet .trace div{break-inside:avoid}
+}
+
 .aud{background:var(--paper);border:1px solid var(--line);border-inline-start:6px solid var(--gold);border-radius:18px;padding:14px 16px;margin:0 0 18px}.aud .at{font-weight:700}.aud .as{color:var(--muted);font-size:13px;margin-top:2px}.ap{display:flex;align-items:center;gap:12px;margin:10px 0 8px}.ap .pp{width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#14213d;font-size:18px;cursor:pointer;flex:none}.ap .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;cursor:pointer}.ap .bar i{display:block;height:100%;width:0;background:var(--gold)}.ap .tm{font-size:13px;min-width:92px;text-align:end;font-variant-numeric:tabular-nums;color:var(--muted)}.apb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.apb button{border:1px solid var(--line);background:transparent;color:inherit;padding:7px 14px;border-radius:999px;font-weight:600;cursor:pointer}.apb button.on{background:var(--gold);border-color:var(--gold);color:#14213d}.aud .hint{margin:8px 0 0;font-size:13px}
 /* pictures */
 .dg{background:linear-gradient(160deg,color-mix(in srgb,var(--tc,var(--c)) 22%,var(--paper)),var(--paper));border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:16px}
@@ -162,6 +192,7 @@ a.tile:hover{transform:translateY(-3px);border-color:var(--tc)}
 .modal{position:fixed;inset:0;background:rgba(5,8,18,.75);display:grid;place-items:center;z-index:50;padding:16px}
 .modal .card{max-width:460px;text-align:center}
 .modal .big{font-size:46px}
+.modal .card{max-height:92vh;overflow:auto}.pay{text-align:start}.pay>p:first-child{text-align:center}.pz{background:var(--soft,rgba(255,255,255,.06));border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.pz a{color:var(--gold);word-break:break-all}.pnum{font-size:24px;font-weight:800;letter-spacing:.04em;margin-top:4px;direction:ltr;user-select:all}.por{text-align:center;color:var(--muted);font-size:13px;margin:-4px 0}.btn.sm{padding:6px 14px;min-height:0;font-size:14px}
 /* certificate */
 .cert{background:#fffaf0;color:#2b2112;border:10px double var(--gold);border-radius:12px;padding:34px 26px;text-align:center;max-width:760px;margin:0 auto;font-family:var(--far)}
 .cert h2{font-size:34px;color:#8a6a1d}.cert .nm{font-size:36px;border-bottom:2px solid var(--gold);display:inline-block;padding:0 30px;margin:14px 0}
@@ -188,8 +219,9 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 <script src="pics.js?v=3"></script>
 <script>
 /* ---------- settings ---------- */
-const PAYWALL=false;            // turn on later for the £10 unlock
-const FREE_LESSONS={1:5,2:0,3:0}; // lessons open without paying, per book
+const PAYWALL=true;             // Books 2–3 are paid ($5 once); Book 1 is free
+const FREE_LESSONS={1:999,2:0,3:0}; // lessons open without paying, per book
+const PAY={zaad:'+252 63 816 8482',email:'nooracademychannel@gmail.com',usd:5,gbp:5};
 const PASS=70;
 const SUPPORT='https://www.paypal.com/ncp/payment/WK5HG42TYSCLJ';
 const BOOK=[null,
@@ -203,10 +235,10 @@ const T={
   heroT:'Baro Carabiga, cashar cashar',heroP:'Casharro asal ah oo raacaya habka buugaagta Madiina (1, 2, 3). Sharaxaad af-Soomaali, Ingiriisi iyo Faransiis ah, tusaalooyin, erayo iyo imtixaanno.',
   q:'Su\'aal',of:'ka mid ah',ok:'Waa sax! ✓',bad:'Maaha. Jawaabta saxda ahi waa: ',next:'Xiga',score:'Dhibcahaaga',pass:'Hambalyo! Waad ku gudubtay. Casharka xiga waa furan yahay.',fail:'Ku celi. Waxaad u baahan tahay '+PASS+'% si aad u gudubto.',
   again:'Ku celi',back:'Ku noqo casharrada',nextL:'Casharka xiga',fill:'Buuxi meesha bannaan:',mean:'Waa maxay macnaha?',which:'Waa kee erayga Carabiga ah ee macnahiisu yahay:',sent:'Weedhan macnaheedu waa maxay?',
-  lockT:'Casharkan waa xidhan yahay',lockP:'Ku fur dhammaan casharrada saddexda buug hal mar oo keliya (£10).',lockSeq:'Marka hore ku gudub imtixaanka casharka ka horreeya ('+PASS+'%).',close:'Xidh',
+  lockT:'Casharkan waa xidhan yahay',lockP:'Buugga 1aad waa bilaash. Buugaagta 2aad iyo 3aad waxa lagu furaa lacag hal mar ah: $5, weligaa.',payIn:'Marka hore gal akoonkaaga, si lacag-bixintu ugu xidhnaato akoonkaaga.',payInB:'Gal / Samee akoon',payZ:'Ka baxsan UK: ku dir $5 Zaad',payOr:'ama',ws:'🖨 Waraaq shaqo',wsT:'Waraaqda shaqada',wsPrint:'🖨 Daabac / Ku kaydi PDF',wsBack:'← Ku noqo casharka',wsName:'Magaca',wsDate:'Taariikhda',wsA:'A. Qor macnaha',wsAq:'Qor macnaha erayga Carabiga ah.',wsB:'B. Qor erayga Carabiga ah',wsBq:'Qor erayga Carabiga ee macnahan leh.',wsC:'C. Buuxi meesha bannaan',wsCq:'Ka dooro erayga saxda ah kuwa qaansada ku jira, kadibna qor.',wsD:'D. Turjun',wsDq:'U turjun af-Soomaali.',wsE:'E. U turjun Carabi',wsEq:'Jumladdan Carabi ku qor.',wsF:'F. Ku celceli qoraalka',wsFq:'Raac xarfaha khafiifka ah, kadibna keligaa qor.',wsK:'Jawaabaha (macallinka)',wsHint:'Talo: «Daabac» → «Save as PDF» si aad PDF ugu kaydsato.',payP:'Gudaha UK: £5 ku bixi PayPal',payE:'Kadib iimayl noogu soo dir',payE2:'Ku qor iimaylka akoonkaaga iyo tixraaca lacag-bixinta (Zaad ama PayPal). Waan kuu furaynaa marka aan hubinno.',payAcc:'Akoonkaaga:',payMail:'Dir iimaylka',payCheck:'Waan bixiyay, hubi',payNo:'Weli lama furin. Haddii aad bixisay, sug inta aan hubinayno.',payOK:'Mahadsanid! Buugaagta 2aad iyo 3aad waa furan yihiin ✓',lockSeq:'Marka hore ku gudub imtixaanka casharka ka horreeya ('+PASS+'%).',close:'Xidh',
   openAll:'Fur dhammaan casharrada (macallin)',reset:'Tirtir horumarka',resetQ:'Ma hubtaa inaad tirtirto horumarka oo dhan?',
   certT:'Shahaado',certN:'Magacaaga',certP1:'Shahaadadan waxa la siiyay',certP2:'oo si guul leh u dhammeeyay',cert:'Daabac shahaadada',certLock:'Dhammee dhammaan casharrada buuggan si aad u hesho shahaadada.',
-  supT:'Taageer Noor Academy',supP:'Barnaamijyadani waa bilaash qof walba. Haddii ay ku anfacaan, waxaad ku taageeri kartaa hadiyad hal mar ah oo £5 ah.',supB:'Ku taageer £5',
+  supT:'Taageer Noor Academy',supP:'Barnaamijyadan intooda badani waa bilaash qof walba. Haddii ay ku anfacaan, waxaad ku taageeri kartaa hadiyad hal mar ah oo £5 ah.',supB:'Ku taageer £5',
   note:'Casharro asal ah oo Noor Academy samaysay, kuna socda habka buugaagta Madiina. Xidhiidh rasmi ah lalama laha Jaamacadda Islaamiga ee Madiina.',
   credT:'Sawirada (xuquuqda)',credP:'Sawirada kaadhadhka erayada waxa laga soo qaatay Wikimedia Commons, waana bilaash in la isticmaalo. Riix sawir kasta si aad u aragto sawir-qaadaha iyo shatiga.',
   best:'Ugu fiican',bookDone:'casharro la dhammeeyay'},
@@ -215,10 +247,10 @@ const T={
   heroT:'Learn Arabic, lesson by lesson',heroP:'Original lessons following the order of the Madinah books (1, 2, 3). Explanations in Somali, English and French, with examples, word cards and tests.',
   q:'Question',of:'of',ok:'Correct! ✓',bad:'Not quite. The right answer is: ',next:'Next',score:'Your score',pass:'Well done! You passed. The next lesson is open.',fail:'Try again. You need '+PASS+'% to pass.',
   again:'Try again',back:'Back to lessons',nextL:'Next lesson',fill:'Fill in the gap:',mean:'What does it mean?',which:'Which Arabic word means:',sent:'What does this sentence mean?',
-  lockT:'This lesson is locked',lockP:'Unlock every lesson in all three books with one payment (£10).',lockSeq:'First pass the test of the lesson before it ('+PASS+'%).',close:'Close',
+  lockT:'This lesson is locked',lockP:'Book 1 is free. Books 2 and 3 open with one payment: $5, for life.',payIn:'First sign in to your account, so the payment is linked to it.',payInB:'Sign in / Create account',payZ:'Outside the UK: send $5 by Zaad',payOr:'or',ws:'🖨 Worksheet',wsT:'Worksheet',wsPrint:'🖨 Print / Save as PDF',wsBack:'← Back to the lesson',wsName:'Name',wsDate:'Date',wsA:'A. Write the meaning',wsAq:'Write the meaning of each Arabic word.',wsB:'B. Write the Arabic word',wsBq:'Write the Arabic word for each meaning.',wsC:'C. Fill in the gap',wsCq:'Choose the right word from the brackets and write it in.',wsD:'D. Translate',wsDq:'Translate into English.',wsE:'E. Translate into Arabic',wsEq:'Write these sentences in Arabic.',wsF:'F. Handwriting practice',wsFq:'Trace the grey letters, then write the word on your own.',wsK:'Answers (for the teacher)',wsHint:'Tip: choose “Print” → “Save as PDF” to keep it as a PDF.',payP:'In the UK: pay £5 with PayPal',payE:'Then email us',payE2:'Write your account email and the payment reference (Zaad or PayPal). We open it for you once we have checked.',payAcc:'Your account:',payMail:'Send the email',payCheck:'I have paid, check now',payNo:'Not opened yet. If you have paid, please wait while we check.',payOK:'Thank you! Books 2 and 3 are open ✓',lockSeq:'First pass the test of the lesson before it ('+PASS+'%).',close:'Close',
   openAll:'Open all lessons (teacher)',reset:'Reset progress',resetQ:'Are you sure you want to reset all progress?',
   certT:'Certificate',certN:'Your name',certP1:'This certificate is awarded to',certP2:'for successfully completing',cert:'Print certificate',certLock:'Finish every lesson in this book to earn the certificate.',
-  supT:'Support Noor Academy',supP:'These apps are free for everyone. If they help you, you can support our work with a one-time gift of £5.',supB:'Support with £5',
+  supT:'Support Noor Academy',supP:'Most of these apps are free for everyone. If they help you, you can support our work with a one-time gift of £5.',supB:'Support with £5',
   note:'Original lessons by Noor Academy, following the order of the Madinah books. Not affiliated with the Islamic University of Madinah.',
   credT:'Photo credits',credP:'The word-card photos come from Wikimedia Commons and are free to use. Tap a photo to see its photographer and licence.',
   best:'Best',bookDone:'lessons completed'},
@@ -227,10 +259,10 @@ const T={
   heroT:'Apprends l’arabe, leçon par leçon',heroP:'Des leçons originales qui suivent l’ordre des livres de Médine (1, 2, 3). Explications en somali, anglais et français, avec des exemples, des cartes de mots et des tests.',
   q:'Question',of:'sur',ok:'Correct ! ✓',bad:'Pas tout à fait. La bonne réponse est : ',next:'Suivant',score:'Ton score',pass:'Bravo ! Tu as réussi. La leçon suivante est ouverte.',fail:'Réessaie. Il te faut '+PASS+' % pour réussir.',
   again:'Réessayer',back:'Retour aux leçons',nextL:'Leçon suivante',fill:'Complète le vide :',mean:'Que veut dire ce mot ?',which:'Quel mot arabe veut dire :',sent:'Que veut dire cette phrase ?',
-  lockT:'Cette leçon est verrouillée',lockP:'Débloque toutes les leçons des trois livres en un seul paiement (10 £).',lockSeq:'Réussis d’abord le test de la leçon précédente ('+PASS+' %).',close:'Fermer',
+  lockT:'Cette leçon est verrouillée',lockP:'Le livre 1 est gratuit. Les livres 2 et 3 s’ouvrent avec un seul paiement : 5 $, à vie.',payIn:'Connecte-toi d’abord à ton compte, pour que le paiement y soit lié.',payInB:'Se connecter / Créer un compte',payZ:'Hors du Royaume-Uni : envoie 5 $ par Zaad',payOr:'ou',ws:'🖨 Fiche d’exercices',wsT:'Fiche d’exercices',wsPrint:'🖨 Imprimer / Enregistrer en PDF',wsBack:'← Retour à la leçon',wsName:'Nom',wsDate:'Date',wsA:'A. Écris le sens',wsAq:'Écris le sens de chaque mot arabe.',wsB:'B. Écris le mot arabe',wsBq:'Écris le mot arabe qui correspond à chaque sens.',wsC:'C. Complète',wsCq:'Choisis le bon mot entre parenthèses et écris-le.',wsD:'D. Traduis',wsDq:'Traduis en français.',wsE:'E. Traduis en arabe',wsEq:'Écris ces phrases en arabe.',wsF:'F. Écriture',wsFq:'Repasse les lettres grises, puis écris le mot seul.',wsK:'Corrigé (pour l’enseignant)',wsHint:'Astuce : « Imprimer » → « Enregistrer en PDF » pour le garder en PDF.',payP:'Au Royaume-Uni : paie 5 £ avec PayPal',payE:'Puis écris-nous',payE2:'Indique l’e-mail de ton compte et la référence du paiement (Zaad ou PayPal). Nous l’ouvrons dès que nous avons vérifié.',payAcc:'Ton compte :',payMail:'Envoyer l’e-mail',payCheck:'J’ai payé, vérifier',payNo:'Pas encore ouvert. Si tu as payé, patiente pendant que nous vérifions.',payOK:'Merci ! Les livres 2 et 3 sont ouverts ✓',lockSeq:'Réussis d’abord le test de la leçon précédente ('+PASS+' %).',close:'Fermer',
   openAll:'Ouvrir toutes les leçons (enseignant)',reset:'Effacer le progrès',resetQ:'Veux-tu vraiment effacer tout ton progrès ?',
   certT:'Certificat',certN:'Ton nom',certP1:'Ce certificat est décerné à',certP2:'pour avoir terminé avec succès',cert:'Imprimer le certificat',certLock:'Termine toutes les leçons de ce livre pour obtenir le certificat.',
-  supT:'Soutenir Noor Academy',supP:'Ces applications sont gratuites pour tous. Si elles t’aident, tu peux soutenir notre travail par un don unique de 5 £.',supB:'Soutenir avec 5 £',
+  supT:'Soutenir Noor Academy',supP:'La plupart de ces applications sont gratuites pour tous. Si elles t’aident, tu peux soutenir notre travail par un don unique de 5 £.',supB:'Soutenir avec 5 £',
   note:'Leçons originales de Noor Academy, suivant l’ordre des livres de Médine. Sans lien avec l’Université islamique de Médine.',
   credT:'Crédits photos',credP:'Les photos des cartes de mots viennent de Wikimedia Commons et sont libres d’utilisation. Touche une photo pour voir son auteur et sa licence.',
   best:'Meilleur',bookDone:'leçons terminées'}};
@@ -305,7 +337,7 @@ function vLesson(b,i){document.body.className='b'+b;const B=BOOK[b],l=L(b)[i],c=
  :`<div id="quiz"></div>`;
  return `<section class="hero" style="background:var(--pat),linear-gradient(130deg,var(--cd),${c})"><div class="wrap"><div class="crumbs"><a href="#/">${t('home')}</a> › <a href="#/b/${b}">${bk(B,'')}</a> › ${t('lesson')} ${i+1}</div>
  <div class="big ar">${l.ar}</div><h1>${esc(lt(l))}</h1><p>${esc(lt2(l))}</p></div></section>
- <section class="band" style="padding-top:8px"><div class="wrap">${audHTML(b,i)}<div class="tabs">${['xp','ex','voc','test'].map(k=>`<button class="${TAB===k?'on':''}" data-tab="${k}">${t(k)}</button>`).join('')}</div>${body}
+ <section class="band" style="padding-top:8px"><div class="wrap">${audHTML(b,i)}<div class="tabs">${['xp','ex','voc','test'].map(k=>`<button class="${TAB===k?'on':''}" data-tab="${k}">${t(k)}</button>`).join('')}<a class="btn ghost sm" style="margin-inline-start:auto" href="#/w/${b}/${i}">${t('ws')}</a></div>${body}
  <div class="row" style="justify-content:space-between;margin-top:26px">${i>0?`<a class="btn ghost" href="#/b/${b}/${i-1}">← ${t('lesson')} ${i}</a>`:'<span></span>'}${TAB!=='test'?`<button class="btn" data-tab="${['xp','ex','voc','test'][['xp','ex','voc','test'].indexOf(TAB)+1]}">${t('next')} →</button>`:''}</div></div></section>`}
 /* ---------- test ---------- */
 function makeQuiz(b,i){const l=L(b)[i],all=L(b).flatMap(x=>x.voc),qs=[];
@@ -349,12 +381,58 @@ function vCert(b){document.body.className='b'+b;const B=BOOK[b],n=L(b).length,ok
  <p style="font-size:30px">${B.ar}</p><p>${bk(B,'')} · ${L(b).length} ${t('lessons')}</p><p style="font-size:16px">${d.toLocaleDateString(S.lang==='fr'?'fr-FR':'en-GB')}</p></div></div></section>`}
 function vCredits(){document.body.className='';const ks=Object.keys(PH);
  return `<section class="hero"><div class="wrap"><h1>${t('credT')}</h1><p>${t('credP')}</p></div></section><section class="band"><div class="wrap"><div class="credits">${ks.map(k=>{const c=PH[k];return `<a class="cr" href="${c.u}" target="_blank" rel="noopener"><img src="${c.f}" alt="" loading="lazy"><span><b>${esc(k)}</b><small>${esc(c.a)} · ${esc(c.l)}</small></span></a>`}).join('')}</div></div></section>`}
+function payHTML(){const u=window.NoorKeep&&NoorKeep.user();
+ const body=encodeURIComponent('Madinah Books 2-3\n'+t('payAcc')+' '+(u||'')+'\nZaad / PayPal ref: ');
+ return `<div class="pay"><p>${t('lockP')}</p>${!u?`<p class="hint">${t('payIn')}</p><button class="btn" id="paySign">${t('payInB')}</button>`:`
+ <div class="pz"><b>1.</b> ${t('payZ')}:<div class="pnum">${PAY.zaad}</div></div>
+ ${SUPPORT?`<div class="por">— ${t('payOr')} —</div><div class="pz"><b>1.</b> ${t('payP')}: <a class="btn gold sm" href="${SUPPORT}" target="_blank" rel="noopener">PayPal ↗</a></div>`:''}
+ <div class="pz"><b>2.</b> ${t('payE')}: <a href="mailto:${PAY.email}?subject=${encodeURIComponent('Madinah Books 2-3 payment')}&body=${body}">${PAY.email}</a><div class="hint" style="margin:6px 0 0">${t('payE2')}</div><div class="hint" style="margin:4px 0 0">${t('payAcc')} <b>${esc(u)}</b></div></div>
+ <div class="row" style="justify-content:center"><a class="btn" href="mailto:${PAY.email}?subject=${encodeURIComponent('Madinah Books 2-3 payment')}&body=${body}">✉ ${t('payMail')}</a><button class="btn ghost" id="payChk">${t('payCheck')}</button></div><p class="hint" id="payMsg" style="margin:8px 0 0"></p>`}</div>`}
+function checkPaid(quiet){if(!PAYWALL||!window.NoorKeep||!NoorKeep.paid)return Promise.resolve(null);
+ return NoorKeep.paid('madinah').then(ok=>{if(ok===true&&!S.paid){S.paid=true;save();toast(t('payOK'));route()}else if(ok===false&&S.paid){S.paid=false;save();route()}return ok})}
 function lockModal(b,i){const pay=!paidOK(b,i);const m=document.createElement('div');m.className='modal';
- m.innerHTML=`<div class="card"><div class="big">🔒</div><h2>${t('lockT')}</h2><p>${pay?t('lockP'):t('lockSeq')}</p><div class="row" style="justify-content:center"><button class="btn">${t('close')}</button></div></div>`;
- m.onclick=e=>{if(e.target===m||e.target.tagName==='BUTTON'){m.remove();location.hash='#/b/'+b}};document.body.append(m)}
+ m.innerHTML=`<div class="card"><div class="big">🔒</div><h2>${t('lockT')}</h2>${pay?payHTML():`<p>${t('lockSeq')}</p>`}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" id="mClose">${t('close')}</button></div></div>`;
+ const close=()=>{m.remove();location.hash='#/b/'+b};
+ m.onclick=e=>{if(e.target===m||e.target.id==='mClose')close()};
+ const sg=m.querySelector('#paySign');if(sg)sg.onclick=()=>{m.remove();NoorKeep.signIn?NoorKeep.signIn():NoorKeep.open()};
+ const ck=m.querySelector('#payChk');if(ck)ck.onclick=()=>{const msg=m.querySelector('#payMsg');msg.textContent='…';checkPaid().then(ok=>{if(ok===true){m.remove();location.hash='#/b/'+b+'/'+i}else msg.textContent=t('payNo')})};
+ document.body.append(m)}
+
+/* ---------- printable worksheet (built from this app's own lesson content) ---------- */
+function GC(p){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:p,event:true})}catch(e){}}
+function rng(seed){let x=seed*9301+49297;return()=>{x=(x*9301+49297)%233280;return x/233280}}
+function shuf(a,seed){const r=rng(seed),b=a.slice();for(let k=b.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[b[k],b[j]]=[b[j],b[k]]}return b}
+function vSheet(b,i){document.body.className='b'+b+' ws';const B=BOOK[b],l=L(b)[i];if(!l)return vBook(b);
+ if(!paidOK(b,i)){setTimeout(()=>lockModal(b,i),0);return vBook(b)}
+ GC('worksheet/book-'+b+'/lesson-'+(i+1));
+ const seed=b*100+i,voc=shuf(l.voc,seed),half=Math.ceil(voc.length/2),vA=voc.slice(0,half),vB=voc.slice(half);
+ const fill=l.fill||[],exs=l.ex||[],exD=exs.slice(0,4),exE=exs.slice(4,7).length?exs.slice(4,7):exs.slice(0,2),trc=voc.slice(0,6);
+ const lnn='<div class="ln"></div>';
+ const fillQ=fill.map((f,k)=>({s:f[0],o:shuf(f[1],seed+k),a:f[1][0]}));
+ return `<section class="band"><div class="wrap"><div class="wsbar"><a class="btn ghost" href="#/b/${b}/${i}">${t('wsBack')}</a><button class="btn gold" onclick="print()">${t('wsPrint')}</button></div><p class="hint" style="text-align:center">${t('wsHint')}</p>
+ <div class="sheet">
+  <div class="wh"><img src="logo-256.png" alt=""><div><h1>${t('wsT')} · ${esc(lt(l))}</h1><div class="sub">Noor Academy · ${esc(bk(B,''))} · ${t('lesson')} ${i+1}</div></div><div class="tar ar">${l.ar}</div></div>
+  <div class="nd"><span>${t('wsName')}:</span><span>${t('wsDate')}:</span></div>
+  <h2>${t('wsA')}</h2><p class="q">${t('wsAq')}</p>
+  <table>${vA.map((v,k)=>`<tr><td class="n">${k+1}</td><td class="w ar">${v[0]}</td><td></td></tr>`).join('')}</table>
+  ${vB.length?`<h2>${t('wsB')}</h2><p class="q">${t('wsBq')}</p><table>${vB.map((v,k)=>`<tr><td class="n">${k+1}</td><td>${esc(tr(v))}</td><td class="w"></td></tr>`).join('')}</table>`:''}
+  ${fillQ.length?`<h2>${t('wsC')}</h2><p class="q">${t('wsCq')}</p><ol>${fillQ.map(f=>`<li><div class="sent ar">${esc(f.s).replace('___','<span style="display:inline-block;min-width:120px;border-bottom:1px solid #333">&nbsp;</span>')}</div><div class="wopt ar" style="text-align:right">( ${f.o.join(' ، ')} )</div></li>`).join('')}</ol>`:''}
+  ${exD.length?`<h2>${t('wsD')}</h2><p class="q">${t('wsDq')}</p><ol>${exD.map(x=>`<li><div class="sent ar">${x[0]}</div>${lnn}</li>`).join('')}</ol>`:''}
+  ${exE.length?`<h2>${t('wsE')}</h2><p class="q">${t('wsEq')}</p><ol>${exE.map(x=>`<li>${esc(tr(x))}${lnn}</li>`).join('')}</ol>`:''}
+  <h2>${t('wsF')}</h2><p class="q">${t('wsFq')}</p><div class="trace">${trc.map(v=>`<div><span></span><span class="g ar">${v[0]}</span></div><div></div>`).join('')}</div>
+  <div class="key"><h2>${t('wsK')} · ${esc(lt(l))}</h2>
+   <p><b>A.</b></p><ol>${vA.map(v=>`<li><span class="ar" style="font-size:18px">${v[0]}</span> = ${esc(tr(v))}</li>`).join('')}</ol>
+   ${vB.length?`<p><b>B.</b></p><ol>${vB.map(v=>`<li>${esc(tr(v))} = <span class="ar" style="font-size:18px">${v[0]}</span></li>`).join('')}</ol>`:''}
+   ${fillQ.length?`<p><b>C.</b></p><ol>${fillQ.map(f=>`<li class="ar" style="font-size:18px;text-align:right;direction:rtl">${esc(f.s).replace('___','<b>'+esc(f.a)+'</b>')}</li>`).join('')}</ol>`:''}
+   ${exD.length?`<p><b>D.</b></p><ol>${exD.map(x=>`<li>${esc(tr(x))}</li>`).join('')}</ol>`:''}
+   ${exE.length?`<p><b>E.</b></p><ol>${exE.map(x=>`<li class="ar" style="font-size:18px;text-align:right;direction:rtl">${x[0]}</li>`).join('')}</ol>`:''}
+  </div>
+  <div class="foot">Noor Academy · learn.nooracademychannel.com/madinah</div>
+ </div></div></section>`}
 /* ---------- router ---------- */
 function route(){const p=location.hash.replace(/^#\/?/,'').split('/');let h;
  if(p[0]==='b'&&p[1]){const b=+p[1];h=p[2]!==undefined&&p[2]!==''?vLesson(b,+p[2]):vBook(b)}
+ else if(p[0]==='w'&&p[1])h=vSheet(+p[1],+p[2]||0);
  else if(p[0]==='prog')h=vProg();else if(p[0]==='credits')h=vCredits();else if(p[0]==='cert')h=vCert(+p[1]);else h=vHome();
  $('#app').innerHTML=h;nav();audBind(+p[1],+p[2]);
  document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{TAB=x.dataset.tab;route();scrollTo({top:0,behavior:'smooth'})});
@@ -362,12 +440,13 @@ function route(){const p=location.hash.replace(/^#\/?/,'').split('/');let h;
  const a=$('#all');if(a)a.onclick=()=>{S.all=!S.all;save();route()};
  const r=$('#reset');if(r)r.onclick=()=>{if(confirm(t('resetQ'))){S.pass={};S.all=false;save();route()}};
  const nm=$('#nm');if(nm)nm.oninput=()=>{S.name=nm.value;save();$('#cn').textContent=nm.value||'—'}}
+addEventListener('load',()=>setTimeout(()=>checkPaid(),1200));
 let last='';
 addEventListener('hashchange',()=>{const h=location.hash.split('/').slice(0,4).join('/');if(h!==last){TAB='xp';last=h}route();scrollTo(0,0)});
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();route()});
 route();
 </script>
 <script data-goatcounter="https://nooracademy.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="keep.js?v=4" defer></script>
+<script src="keep.js?v=5" defer></script>
 </body>
 </html>
