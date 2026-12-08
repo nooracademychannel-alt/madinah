@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Noor Academy · Ardayda lacagta bixiyay</title>
+<link rel="icon" href="favicon.png">
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--paper:#141c2e;--ink:#eef1f8;--muted:#a3abc2;--line:#26304a;--soft:#1c2540;--gold:#e2b955;--ok:#22c55e;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:0 0 10px}.muted{color:var(--muted)}.sm{font-size:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}
+input{width:100%;min-height:46px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;font-size:16px;margin:4px 0 10px}
+button{border:0;border-radius:12px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer;background:var(--gold);color:#14213d}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}button.del{background:transparent;color:var(--bad);border:1.5px solid var(--bad);padding:6px 12px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{min-height:1.4em;margin:8px 0 0}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.uid{font-family:ui-monospace,Menlo,monospace;background:var(--bg);border:1px dashed var(--gold);border-radius:10px;padding:8px 10px;word-break:break-all;user-select:all}
+table{width:100%;border-collapse:collapse}td{padding:9px 6px;border-top:1px solid var(--line);font-size:15px;word-break:break-all}td:last-child{text-align:end;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔑 Ardayda lacagta bixiyay · Paid students</h1>
+  <p class="muted sm">Bog gaar ah oo macallinka keliya. Ardaygii aad halkan ku darto, Buugaagta 2aad iyo 3aad ee Madiina way u furmaan. · Private teacher page: students added here get Madinah Books 2 and 3.</p>
+
+  <div class="card" id="signin" hidden>
+    <h2>Gal · Sign in</h2>
+    <label class="sm">Iimayl · Email</label><input id="em" type="email" autocomplete="username">
+    <label class="sm">Furaha sirta ah · Password</label><input id="pw" type="password" autocomplete="current-password">
+    <button id="go">Gal · Sign in</button>
+    <div class="msg" id="m1"></div>
+  </div>
+
+  <div id="main" hidden>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><div><span class="muted sm">Waxaad ku gashay · Signed in as</span><br><b id="who"></b></div><button class="ghost" id="out">Ka bax · Sign out</button></div>
+      <p class="muted sm" style="margin:14px 0 4px">Aqoonsiga akoonkaaga (Firebase rule-ka ayaa u baahan) · Your account id (needed once for the Firebase rule):</p>
+      <div class="uid" id="uid"></div>
+    </div>
+
+    <div class="card">
+      <h2>➕ Ku dar arday bixiyay · Add a paid student</h2>
+      <p class="muted sm" style="margin:0 0 6px">Qor iimaylka akoonka ardayga (kii uu kuugu soo qoray iimaylka). · Write the student's account email (from their email to you).</p>
+      <input id="add" type="email" placeholder="student@example.com">
+      <label class="sm">Xusuus (ikhtiyaari): tixraaca Zaad / PayPal · Note (optional): Zaad / PayPal reference</label>
+      <input id="note" type="text" maxlength="120">
+      <button id="addB">✓ Fur Buugaagta 2 &amp; 3 · Open Books 2 &amp; 3</button>
+      <div class="msg" id="m2"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Liiska · List <span class="muted sm" id="cnt"></span></h2><button class="ghost" id="ref">↻</button></div>
+      <table id="list"></table>
+      <div class="msg" id="m3"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const FB={project:'noor-academy-progress',key:'AIzaSyBnfjsD3WYh1rtQ9QenKdY_paW_Tv1fbWM'},APP='madinah',K='noor-teacher-auth';
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const DOC='https://firestore.googleapis.com/v1/projects/'+FB.project+'/databases/(default)/documents/';
+  let A=null,tok=null,exp=0;
+  try{A=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
+  function msg(id,text,ok){const m=$(id);m.textContent=text;m.className='msg '+(ok===true?'ok':ok===false?'bad':'')}
+  async function post(url,body,form){const r=await fetch(url,{method:'POST',headers:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json'},body:form?body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j}
+  async function token(){if(tok&&Date.now()<exp-60000)return tok;
+    const j=await post('https://securetoken.googleapis.com/v1/token?key='+FB.key,'grant_type=refresh_token&refresh_token='+encodeURIComponent(A.rt),true);
+    tok=j.id_token;exp=Date.now()+(+j.expires_in||3600)*1000;A.rt=j.refresh_token;sessionStorage.setItem(K,JSON.stringify(A));return tok}
+  async function api(method,path,body){const r=await fetch(DOC+path,{method,headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+    const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error((j.error&&j.error.message)||('HTTP '+r.status));e.status=r.status;throw e}return j}
+  const RULE='Firebase rule-ka weli lama dhigin, ama aqoonsigan kuma jiro rule-ka. · The Firebase rule is not set yet, or this account id is not in it.';
+  function show(){const inn=!!A;$('#signin').hidden=inn;$('#main').hidden=!inn;if(inn){$('#who').textContent=A.email;$('#uid').textContent=A.uid;load()}}
+  $('#go').onclick=async()=>{msg('#m1','…');try{const j=await post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+FB.key,{email:$('#em').value.trim(),password:$('#pw').value,returnSecureToken:true});
+    tok=j.idToken;exp=Date.now()+(+j.expiresIn||3600)*1000;A={uid:j.localId,email:j.email,rt:j.refreshToken};sessionStorage.setItem(K,JSON.stringify(A));$('#pw').value='';msg('#m1','');show()}
+    catch(e){msg('#m1','Iimaylka ama furaha sirta ah waa khalad · Email or password is wrong ('+e.message+')',false)}};
+  $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+  $('#out').onclick=()=>{sessionStorage.removeItem(K);A=null;tok=null;show()};
+  async function load(){msg('#m3','…');try{let rows=[],pt='';
+      do{const j=await api('GET','paid?pageSize=300'+(pt?'&pageToken='+encodeURIComponent(pt):''));(j.documents||[]).forEach(d=>{const f=d.fields||{};if(f[APP]&&f[APP].booleanValue)rows.push({email:decodeURIComponent(d.name.split('/paid/')[1]),note:(f.note&&f.note.stringValue)||'',t:(f.t&&f.t.timestampValue)||''})});pt=j.nextPageToken||''}while(pt);
+      rows.sort((a,b)=>b.t.localeCompare(a.t));$('#cnt').textContent='('+rows.length+')';
+      $('#list').innerHTML=rows.map(r=>`<tr><td><b>${esc(r.email)}</b><div class="muted sm">${esc(r.t.slice(0,10))}${r.note?' · '+esc(r.note):''}</div></td><td><button class="del" data-e="${esc(r.email)}">Ka saar · Remove</button></td></tr>`).join('')||'<tr><td class="muted">Weli cidna · Nobody yet</td></tr>';
+      msg('#m3','')}catch(e){msg('#m3',e.status===403?RULE:e.message,false)}}
+  async function setPaid(email,on,note){const f={t:{timestampValue:new Date().toISOString()}};f[APP]={booleanValue:on};const mask=['t',APP];if(note!==undefined){f.note={stringValue:note};mask.push('note')}
+    return api('PATCH','paid/'+encodeURIComponent(email)+'?'+mask.map(m=>'updateMask.fieldPaths='+m).join('&'),{fields:f})}
+  $('#addB').onclick=async()=>{const e=$('#add').value.trim().toLowerCase();if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(e)){msg('#m2','Iimayl sax ah qor · Write a correct email',false);return}
+    msg('#m2','…');try{await setPaid(e,true,$('#note').value.trim());msg('#m2','✓ '+e+' — Buugaagta 2 & 3 waa u furan yihiin · Books 2 & 3 are open',true);$('#add').value='';$('#note').value='';load()}
+    catch(x){msg('#m2',x.status===403?RULE:x.message,false)}};
+  $('#list').onclick=async ev=>{const b=ev.target.closest('[data-e]');if(!b)return;if(!confirm('Ka saar '+b.dataset.e+'? · Remove?'))return;
+    try{await setPaid(b.dataset.e,false);load()}catch(x){msg('#m3',x.status===403?RULE:x.message,false)}};
+  $('#ref').onclick=load;
+  show();
+})();
+</script>
+</body>
+</html>

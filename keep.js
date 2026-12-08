@@ -312,5 +312,17 @@
     if (!later && !warned) setTimeout(function () { if (!auth() && !document.querySelector('.keep-m')) openSignIn('up'); }, 600);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-  window.NoorKeep = { open: openBox, upload: upload, pull: pull, user: function () { var a = auth(); return a && a.email; } };
+  /* paid unlock: the teacher adds paid/{email} with {<app>: true}; only that student (and the teacher) can read it */
+  function paid(app) {
+    var a = auth(); if (!a || !a.email) return Promise.resolve(null);
+    return token().then(function (tk) {
+      return fetch(docUrl('paid/' + encodeURIComponent(String(a.email).toLowerCase())), { headers: { Authorization: 'Bearer ' + tk } })
+        .then(function (r) {
+          if (r.status === 404 || r.status === 403) return false;
+          if (!r.ok) return null;
+          return r.json().then(function (j) { var f = (j && j.fields) || {}; return !!(f[app] && f[app].booleanValue); });
+        });
+    }).catch(function () { return null; });
+  }
+  window.NoorKeep = { open: openBox, signIn: function () { openSignIn(auth() ? 'in' : 'up'); }, upload: upload, pull: pull, paid: paid, user: function () { var a = auth(); return a && a.email; } };
 })();
