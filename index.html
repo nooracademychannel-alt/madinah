@@ -98,6 +98,7 @@ a.tile:hover{transform:translateY(-3px);border-color:var(--tc)}
 .flip .fb{background:var(--paper);border:2px solid var(--tc);transform:rotateY(180deg)}
 .flip .fb b{font-size:17px;display:block}.flip .fb small{color:var(--muted);display:block}
 .hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.aud{background:var(--paper);border:1px solid var(--line);border-inline-start:6px solid var(--gold);border-radius:18px;padding:14px 16px;margin:0 0 18px}.aud .at{font-weight:700}.aud .as{color:var(--muted);font-size:13px;margin-top:2px}.ap{display:flex;align-items:center;gap:12px;margin:10px 0 8px}.ap .pp{width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#14213d;font-size:18px;cursor:pointer;flex:none}.ap .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;cursor:pointer}.ap .bar i{display:block;height:100%;width:0;background:var(--gold)}.ap .tm{font-size:13px;min-width:92px;text-align:end;font-variant-numeric:tabular-nums;color:var(--muted)}.apb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.apb button{border:1px solid var(--line);background:transparent;color:inherit;padding:7px 14px;border-radius:999px;font-weight:600;cursor:pointer}.apb button.on{background:var(--gold);border-color:var(--gold);color:#14213d}.aud .hint{margin:8px 0 0;font-size:13px}
 /* pictures */
 .dg{background:linear-gradient(160deg,color-mix(in srgb,var(--tc,var(--c)) 22%,var(--paper)),var(--paper));border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:16px}
 .dg h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--cl);margin-bottom:12px}
@@ -238,6 +239,30 @@ const KEY='noor-madinah-v1';
 let S=Object.assign({lang:'so',pass:{},all:false,paid:false,name:''},JSON.parse(localStorage.getItem(KEY)||'{}'));
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 const t=k=>T[S.lang][k];
+/* Book 1 audio: Dr. V. Abdur Rahim reads each lesson of Madinah Book 1 (Arabic only).
+   Uploaded to archive.org by LQ Toronto, marked Public Domain (Public Domain Mark 1.0). Streamed, not re-hosted. */
+const AUDB={1:n=>'https://archive.org/download/MAA_BK1_VAR/MAA_BK1_VAR_L'+String(n).padStart(2,'0')+'.mp3'};
+const AUDS={so:{t:'🎧 Dhegeyso: Dr. V. Cabdurraxiim oo akhrinaya Casharka {n} ee Kitaabka Madiina 1',s:'Codka qoraaga kitaabka, Carabi keliya. Waxa laga dhegeysanayaa archive.org (LQ Toronto, public domain).',r:'Ku celi',h:'Shid 🔁 si uu u soo noqnoqdo; 0.75× / 0.5× waa gaabis. Xarriiqda taabo si aad meel u boodo.'},
+ en:{t:'🎧 Listen: Dr. V. Abdur Rahim reads Lesson {n} of Madinah Book 1',s:'The author’s own reading, Arabic only. Streamed from archive.org (LQ Toronto, public domain).',r:'Repeat',h:'Turn on 🔁 to loop it; 0.75× / 0.5× slows it down. Tap the bar to jump.'},
+ fr:{t:'🎧 Écouter : Dr V. Abdur Rahim lit la leçon {n} du livre de Médine 1',s:'Lecture de l’auteur lui-même, en arabe seulement. Diffusé depuis archive.org (LQ Toronto, domaine public).',r:'Répéter',h:'Active 🔁 pour la répéter ; 0,75× / 0,5× la ralentit. Touche la barre pour avancer.'}};
+const at=k=>(AUDS[S.lang]||AUDS.en)[k];
+const AU=new Audio();AU.preload='none';let AP={k:'',rep:false,rate:1,n:0};
+const mmss=x=>{x=Math.max(0,Math.round(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+function audHTML(b,i){if(!AUDB[b])return '';
+ return `<div class="aud" id="ap"><div class="at">${at('t').replace('{n}',i+1)}</div><div class="as">${at('s')}</div><div class="ap" dir="ltr"><button class="pp" id="pp" aria-label="play">▶</button><div class="bar" id="apbarw"><i id="apbar"></i></div><span class="tm" id="tm"></span></div><div class="apb"><button id="rep" class="${AP.rep?'on':''}">🔁 ${at('r')} <span id="repn"></span></button><button id="spd">${AP.rate}×</button></div><p class="hint">${at('h')}</p></div>`}
+function audUI(){if(!$('#ap'))return;$('#pp').textContent=AU.paused?'▶':'⏸';const d=AU.duration,ok=AU.src===AP.k&&isFinite(d);
+ $('#apbar').style.width=(ok?AU.currentTime/d*100:0)+'%';$('#tm').textContent=ok?mmss(AU.currentTime)+' / '+mmss(d):'';$('#repn').textContent=AP.rep&&AP.n?'×'+AP.n:''}
+function audBind(b,i){const k=AUDB[b]&&$('#ap')?AUDB[b](i+1):'';
+ if(k!==AP.k){AU.pause();AP.k=k;AP.n=0}
+ if(!k)return;
+ $('#pp').onclick=()=>{if(!AU.paused){AU.pause();return}if(AU.src!==k){AU.src=k}AU.playbackRate=AP.rate;AU.play().catch(()=>{});audUI()};
+ $('#rep').onclick=()=>{AP.rep=!AP.rep;AP.n=0;$('#rep').classList.toggle('on',AP.rep);audUI()};
+ $('#spd').onclick=()=>{AP.rate=AP.rate==1?0.75:AP.rate==0.75?0.5:1;AU.playbackRate=AP.rate;$('#spd').textContent=AP.rate+'×'};
+ $('#apbarw').onclick=e=>{if(AU.src!==k||!isFinite(AU.duration))return;const r=e.currentTarget.getBoundingClientRect();AU.currentTime=AU.duration*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));audUI()};
+ audUI()}
+AU.addEventListener('ended',()=>{if(AP.rep){AP.n++;AU.currentTime=0;AU.playbackRate=AP.rate;AU.play()}audUI()});
+['play','pause','timeupdate','loadedmetadata'].forEach(e=>AU.addEventListener(e,audUI));
+
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=s=>document.querySelector(s);
 const L=(b)=>BOOKS[b]||[];
@@ -280,7 +305,7 @@ function vLesson(b,i){document.body.className='b'+b;const B=BOOK[b],l=L(b)[i],c=
  :`<div id="quiz"></div>`;
  return `<section class="hero" style="background:var(--pat),linear-gradient(130deg,var(--cd),${c})"><div class="wrap"><div class="crumbs"><a href="#/">${t('home')}</a> › <a href="#/b/${b}">${bk(B,'')}</a> › ${t('lesson')} ${i+1}</div>
  <div class="big ar">${l.ar}</div><h1>${esc(lt(l))}</h1><p>${esc(lt2(l))}</p></div></section>
- <section class="band" style="padding-top:8px"><div class="wrap"><div class="tabs">${['xp','ex','voc','test'].map(k=>`<button class="${TAB===k?'on':''}" data-tab="${k}">${t(k)}</button>`).join('')}</div>${body}
+ <section class="band" style="padding-top:8px"><div class="wrap">${audHTML(b,i)}<div class="tabs">${['xp','ex','voc','test'].map(k=>`<button class="${TAB===k?'on':''}" data-tab="${k}">${t(k)}</button>`).join('')}</div>${body}
  <div class="row" style="justify-content:space-between;margin-top:26px">${i>0?`<a class="btn ghost" href="#/b/${b}/${i-1}">← ${t('lesson')} ${i}</a>`:'<span></span>'}${TAB!=='test'?`<button class="btn" data-tab="${['xp','ex','voc','test'][['xp','ex','voc','test'].indexOf(TAB)+1]}">${t('next')} →</button>`:''}</div></div></section>`}
 /* ---------- test ---------- */
 function makeQuiz(b,i){const l=L(b)[i],all=L(b).flatMap(x=>x.voc),qs=[];
@@ -331,7 +356,7 @@ function lockModal(b,i){const pay=!paidOK(b,i);const m=document.createElement('d
 function route(){const p=location.hash.replace(/^#\/?/,'').split('/');let h;
  if(p[0]==='b'&&p[1]){const b=+p[1];h=p[2]!==undefined&&p[2]!==''?vLesson(b,+p[2]):vBook(b)}
  else if(p[0]==='prog')h=vProg();else if(p[0]==='credits')h=vCredits();else if(p[0]==='cert')h=vCert(+p[1]);else h=vHome();
- $('#app').innerHTML=h;nav();
+ $('#app').innerHTML=h;nav();audBind(+p[1],+p[2]);
  document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{TAB=x.dataset.tab;route();scrollTo({top:0,behavior:'smooth'})});
  if($('#quiz'))startQuiz(+p[1],+p[2]);
  const a=$('#all');if(a)a.onclick=()=>{S.all=!S.all;save();route()};
