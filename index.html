@@ -199,6 +199,7 @@ a.tile:hover{transform:translateY(-3px);border-color:var(--tc)}
 .cert p{font-size:19px;margin:8px 0}
 .sup{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin-top:30px}
 .sup .h{font-size:30px;color:var(--bad)}.sup div{flex:1}.sup h2{font-size:19px}.sup p{margin:4px 0 0;color:var(--muted)}
+.sup.yt{border-color:#5a2030}
 .note{color:var(--muted);font-size:13px;text-align:center;margin:30px 0 10px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--paper);border:1px solid var(--cl);padding:10px 18px;border-radius:14px;z-index:60}
 footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:14px;text-align:center}
@@ -223,6 +224,8 @@ const PAYWALL=true;             // Books 2–3 are paid ($5 once); Book 1 is fre
 const FREE_LESSONS={1:999,2:0,3:0}; // lessons open without paying, per book
 const PAY={zaad:'+252 63 816 8482',email:'nooracademychannel@gmail.com',usd:5,gbp:5};
 const PASS=70;
+const YT='https://www.youtube.com/channel/UCB8PP97CE9jc82782WshZMA?sub_confirmation=1';
+const YTT={en:['Subscribe to Noor Academy on YouTube','Watch our lessons on YouTube. Subscribe and turn on the bell so you never miss a new lesson.','Subscribe'],so:['Ku biir Noor Academy ee YouTube-ka','Casharradayada ka daawo YouTube. Subscribe garee oo gambaleelka 🔔 shid si aanad cashar cusub u seegin.','Subscribe'],ar:['اشترك في قناة أكاديمية نور على يوتيوب','شاهد دروسنا على يوتيوب. اشترك وفعّل الجرس 🔔 حتى لا يفوتك درس جديد.','اشترك'],fr:['Abonnez-vous à Noor Academy sur YouTube','Regardez nos cours sur YouTube. Abonnez-vous et activez la cloche 🔔 pour ne manquer aucune nouvelle leçon.',"S'abonner"]};
 const SUPPORT='https://www.paypal.com/ncp/payment/WK5HG42TYSCLJ';
 const BOOK=[null,
  {c:'#e11d48',d:'#881337',ar:'الْكِتَابُ الْأَوَّلُ',so:'Buugga 1aad',en:'Book 1',fr:'Livre 1',sfr:'Le début : démonstratifs, noms, passé et nombres.',sso:'Bilowga: tilmaanta, magacyada, falka tegay iyo tirooyinka.',sen:'The beginning: pointing words, nouns, the past tense and numbers.'},
@@ -313,7 +316,8 @@ function toast(m){const d=document.createElement('div');d.className='toast';d.te
 function nav(){const h=location.hash;$('#nav').innerHTML=`<a href="#/" class="${h.startsWith('#/b')||h==='#/prog'?'':'on'}">${t('home')}</a><a href="#/prog" class="${h==='#/prog'?'on':''}">${t('prog')}</a>`;
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));document.documentElement.lang=S.lang;
  $('#foot').innerHTML=`Noor Academy · ${esc(t('note'))} · <a href="#/credits">${t('credT')}</a>`}
-function supBox(){return SUPPORT?`<div class="sup"><span class="h">❤</span><div><h2>${t('supT')}</h2><p>${t('supP')}</p></div><a class="btn gold" href="${SUPPORT}" target="_blank" rel="noopener">${t('supB')}</a></div>`:''}
+function ytBox(){const x=YTT[S.lang]||YTT.en;return `<div class="sup yt"><span class="h" style="color:#ff3355">▶</span><div><h2>${x[0]}</h2><p>${x[1]}</p></div><a class="btn" style="--c:#e00b2f;--cd:#8f0720" href="${YT}" target="_blank" rel="noopener">▶ ${x[2]}</a></div>`}
+function supBox(){return ytBox()+(SUPPORT?`<div class="sup"><span class="h">❤</span><div><h2>${t('supT')}</h2><p>${t('supP')}</p></div><a class="btn gold" href="${SUPPORT}" target="_blank" rel="noopener">${t('supB')}</a></div>`:'')}
 function vHome(){document.body.className='home';
  return `<section class="hero"><div class="wrap"><div class="big ar">تَعَلَّمِ الْعَرَبِيَّةَ</div><h1>${t('heroT')}</h1><p>${t('heroP')}</p></div></section>
  <section class="band"><div class="wrap"><div class="books">${[1,2,3].map(b=>{const B=BOOK[b],n=L(b).length,d=nDone(b);
